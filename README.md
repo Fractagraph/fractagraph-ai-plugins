@@ -28,4 +28,6 @@ each card.
 - **Claude, by hand:** download `fractagraph-claude.zip` from this repository's
   [releases](https://github.com/Fractagraph/fractagraph-ai-plugins/releases) and upload it under Customize > Skills.
 
-Questions or problems: feedback@fractagraph.com. See the [privacy policy](https://fractagraph.com/landing/privacy).
+## Support
+
+Questions or problems: email feedback@fractagraph.com. See the [privacy policy](https://fractagraph.com/landing/privacy).
