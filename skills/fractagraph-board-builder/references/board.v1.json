@@ -1,0 +1,480 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fractagraph.com/schema/board.v1.json",
+  "title": "Fractagraph BoardSpec",
+  "description": "A Fractagraph board: a recursive dependency graph of tasks. Feed this to any LLM to generate boards Fractagraph can import. Only `name` and each task's `title` are required; omit empty optional fields.",
+  "version": "1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Short board name."
+    },
+    "id": {
+      "type": "string",
+      "description": "Internal board identity handle. When refining, copy it verbatim from the provided board JSON so the reply updates the original board. For a brand-new board, omit it — a fresh id is assigned on creation."
+    },
+    "message": {
+      "type": "string",
+      "description": "REFINE ONLY. A short plain-text note to the user, one to three sentences: what this update changes and why (for a removal, why the task should go). No Markdown, no links, and not a list of every edit — the user sees each change beside it. If the user only asked a question and requested no change, put the answer here and leave `tasks` empty. Use an empty string for a brand-new board."
+    },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique kebab-case id within this task's sibling board."
+          },
+          "stableId": {
+            "type": "string",
+            "description": "Internal identity handle. When refining, copy the task's `stableId` from the provided board JSON here EXACTLY — verbatim, never altered — so the refined task updates the original instead of duplicating it. For a genuinely new task, use an empty string \"\"."
+          },
+          "title": {
+            "type": "string",
+            "description": "Task title under 100 characters."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "task",
+              "milestone",
+              "blocker",
+              "decision",
+              "note",
+              "idea"
+            ],
+            "description": "Visual box type."
+          },
+          "notes": {
+            "type": "string",
+            "description": "Useful task details as GitHub-Flavored Markdown (**bold**, *italic*, ~~strike~~, `-`/`1.` lists one item per line with two-space indent to nest, [label](https://…) links; `inline code` and ```fenced code blocks``` for commands/snippets; `<span style=\"color:red\">` for color using a named color: red/orange/yellow/green/blue/purple/black/gray). Include concrete recommendations, official resource links using full https URLs, acceptance criteria, risks, commands, or bullets when helpful. Do not fabricate URLs."
+          },
+          "estimateValue": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Estimated effort as a number, paired with estimateUnit (e.g. 30 with 'minutes', 2 with 'hours'). For a range, use the lower bound. Set BOTH estimateValue and estimateUnit to null when the card carries no effort estimate — note, idea, and milestone cards, or any task whose effort is genuinely unknown. Never invent an estimate just to fill the field."
+          },
+          "estimateUnit": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "minutes",
+              "hours",
+              "days",
+              "weeks",
+              "months",
+              null
+            ],
+            "description": "Unit for estimateValue, or null when estimateValue is null."
+          },
+          "dueDate": {
+            "type": "string",
+            "description": "Due date as YYYY-MM-DD, or ''."
+          },
+          "location": {
+            "type": "string",
+            "description": "Relevant place, venue, area, or ''."
+          },
+          "travelTime": {
+            "type": "string",
+            "description": "Transition or travel time, such as '20 min', or ''."
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "none",
+              "low",
+              "medium",
+              "high"
+            ],
+            "description": "Task priority."
+          },
+          "dependsOn": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Ids of sibling tasks that must be completed first."
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Category names for this card, e.g. 'Packing' or 'Logistics'. Reuse the board's existing tag names verbatim where they fit; coin a short new name only for a genuinely new category. Set each tag's color once in the board-level `tags` array."
+          },
+          "subtasks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Unique kebab-case id within this task's sibling board."
+                },
+                "stableId": {
+                  "type": "string",
+                  "description": "Internal identity handle. When refining, copy the task's `stableId` from the provided board JSON here EXACTLY — verbatim, never altered — so the refined task updates the original instead of duplicating it. For a genuinely new task, use an empty string \"\"."
+                },
+                "title": {
+                  "type": "string",
+                  "description": "Task title under 100 characters."
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "task",
+                    "milestone",
+                    "blocker",
+                    "decision",
+                    "note",
+                    "idea"
+                  ],
+                  "description": "Visual box type."
+                },
+                "notes": {
+                  "type": "string",
+                  "description": "Useful task details as GitHub-Flavored Markdown (**bold**, *italic*, ~~strike~~, `-`/`1.` lists one item per line with two-space indent to nest, [label](https://…) links; `inline code` and ```fenced code blocks``` for commands/snippets; `<span style=\"color:red\">` for color using a named color: red/orange/yellow/green/blue/purple/black/gray). Include concrete recommendations, official resource links using full https URLs, acceptance criteria, risks, commands, or bullets when helpful. Do not fabricate URLs."
+                },
+                "estimateValue": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "Estimated effort as a number, paired with estimateUnit (e.g. 30 with 'minutes', 2 with 'hours'). For a range, use the lower bound. Set BOTH estimateValue and estimateUnit to null when the card carries no effort estimate — note, idea, and milestone cards, or any task whose effort is genuinely unknown. Never invent an estimate just to fill the field."
+                },
+                "estimateUnit": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "minutes",
+                    "hours",
+                    "days",
+                    "weeks",
+                    "months",
+                    null
+                  ],
+                  "description": "Unit for estimateValue, or null when estimateValue is null."
+                },
+                "dueDate": {
+                  "type": "string",
+                  "description": "Due date as YYYY-MM-DD, or ''."
+                },
+                "location": {
+                  "type": "string",
+                  "description": "Relevant place, venue, area, or ''."
+                },
+                "travelTime": {
+                  "type": "string",
+                  "description": "Transition or travel time, such as '20 min', or ''."
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "none",
+                    "low",
+                    "medium",
+                    "high"
+                  ],
+                  "description": "Task priority."
+                },
+                "dependsOn": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Ids of sibling tasks that must be completed first."
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Category names for this card, e.g. 'Packing' or 'Logistics'. Reuse the board's existing tag names verbatim where they fit; coin a short new name only for a genuinely new category. Set each tag's color once in the board-level `tags` array."
+                },
+                "subtasks": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "Unique kebab-case id within this task's sibling board."
+                      },
+                      "stableId": {
+                        "type": "string",
+                        "description": "Internal identity handle. When refining, copy the task's `stableId` from the provided board JSON here EXACTLY — verbatim, never altered — so the refined task updates the original instead of duplicating it. For a genuinely new task, use an empty string \"\"."
+                      },
+                      "title": {
+                        "type": "string",
+                        "description": "Task title under 100 characters."
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "task",
+                          "milestone",
+                          "blocker",
+                          "decision",
+                          "note",
+                          "idea"
+                        ],
+                        "description": "Visual box type."
+                      },
+                      "notes": {
+                        "type": "string",
+                        "description": "Useful task details as GitHub-Flavored Markdown (**bold**, *italic*, ~~strike~~, `-`/`1.` lists one item per line with two-space indent to nest, [label](https://…) links; `inline code` and ```fenced code blocks``` for commands/snippets; `<span style=\"color:red\">` for color using a named color: red/orange/yellow/green/blue/purple/black/gray). Include concrete recommendations, official resource links using full https URLs, acceptance criteria, risks, commands, or bullets when helpful. Do not fabricate URLs."
+                      },
+                      "estimateValue": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "description": "Estimated effort as a number, paired with estimateUnit (e.g. 30 with 'minutes', 2 with 'hours'). For a range, use the lower bound. Set BOTH estimateValue and estimateUnit to null when the card carries no effort estimate — note, idea, and milestone cards, or any task whose effort is genuinely unknown. Never invent an estimate just to fill the field."
+                      },
+                      "estimateUnit": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "enum": [
+                          "minutes",
+                          "hours",
+                          "days",
+                          "weeks",
+                          "months",
+                          null
+                        ],
+                        "description": "Unit for estimateValue, or null when estimateValue is null."
+                      },
+                      "dueDate": {
+                        "type": "string",
+                        "description": "Due date as YYYY-MM-DD, or ''."
+                      },
+                      "location": {
+                        "type": "string",
+                        "description": "Relevant place, venue, area, or ''."
+                      },
+                      "travelTime": {
+                        "type": "string",
+                        "description": "Transition or travel time, such as '20 min', or ''."
+                      },
+                      "priority": {
+                        "type": "string",
+                        "enum": [
+                          "none",
+                          "low",
+                          "medium",
+                          "high"
+                        ],
+                        "description": "Task priority."
+                      },
+                      "dependsOn": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Ids of sibling tasks that must be completed first."
+                      },
+                      "tags": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Category names for this card, e.g. 'Packing' or 'Logistics'. Reuse the board's existing tag names verbatim where they fit; coin a short new name only for a genuinely new category. Set each tag's color once in the board-level `tags` array."
+                      },
+                      "subtasks": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "description": "Unique kebab-case id within this task's sibling board."
+                            },
+                            "stableId": {
+                              "type": "string",
+                              "description": "Internal identity handle. When refining, copy the task's `stableId` from the provided board JSON here EXACTLY — verbatim, never altered — so the refined task updates the original instead of duplicating it. For a genuinely new task, use an empty string \"\"."
+                            },
+                            "title": {
+                              "type": "string",
+                              "description": "Task title under 100 characters."
+                            },
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "task",
+                                "milestone",
+                                "blocker",
+                                "decision",
+                                "note",
+                                "idea"
+                              ],
+                              "description": "Visual box type."
+                            },
+                            "notes": {
+                              "type": "string",
+                              "description": "Useful task details as GitHub-Flavored Markdown (**bold**, *italic*, ~~strike~~, `-`/`1.` lists one item per line with two-space indent to nest, [label](https://…) links; `inline code` and ```fenced code blocks``` for commands/snippets; `<span style=\"color:red\">` for color using a named color: red/orange/yellow/green/blue/purple/black/gray). Include concrete recommendations, official resource links using full https URLs, acceptance criteria, risks, commands, or bullets when helpful. Do not fabricate URLs."
+                            },
+                            "estimateValue": {
+                              "type": [
+                                "number",
+                                "null"
+                              ],
+                              "description": "Estimated effort as a number, paired with estimateUnit (e.g. 30 with 'minutes', 2 with 'hours'). For a range, use the lower bound. Set BOTH estimateValue and estimateUnit to null when the card carries no effort estimate — note, idea, and milestone cards, or any task whose effort is genuinely unknown. Never invent an estimate just to fill the field."
+                            },
+                            "estimateUnit": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "enum": [
+                                "minutes",
+                                "hours",
+                                "days",
+                                "weeks",
+                                "months",
+                                null
+                              ],
+                              "description": "Unit for estimateValue, or null when estimateValue is null."
+                            },
+                            "dueDate": {
+                              "type": "string",
+                              "description": "Due date as YYYY-MM-DD, or ''."
+                            },
+                            "location": {
+                              "type": "string",
+                              "description": "Relevant place, venue, area, or ''."
+                            },
+                            "travelTime": {
+                              "type": "string",
+                              "description": "Transition or travel time, such as '20 min', or ''."
+                            },
+                            "priority": {
+                              "type": "string",
+                              "enum": [
+                                "none",
+                                "low",
+                                "medium",
+                                "high"
+                              ],
+                              "description": "Task priority."
+                            },
+                            "dependsOn": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              },
+                              "description": "Ids of sibling tasks that must be completed first."
+                            },
+                            "tags": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              },
+                              "description": "Category names for this card, e.g. 'Packing' or 'Logistics'. Reuse the board's existing tag names verbatim where they fit; coin a short new name only for a genuinely new category. Set each tag's color once in the board-level `tags` array."
+                            }
+                          },
+                          "required": [
+                            "title"
+                          ]
+                        },
+                        "description": "Nested tasks inside this task's sub-board. Use an empty array when none are needed."
+                      }
+                    },
+                    "required": [
+                      "title"
+                    ]
+                  },
+                  "description": "Nested tasks inside this task's sub-board. Use an empty array when none are needed."
+                }
+              },
+              "required": [
+                "title"
+              ]
+            },
+            "description": "Nested tasks inside this task's sub-board. Use an empty array when none are needed."
+          }
+        },
+        "required": [
+          "title"
+        ]
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Tag display name, e.g. 'Packing Items'."
+          },
+          "color": {
+            "type": "string",
+            "enum": [
+              "stone",
+              "orange",
+              "lime",
+              "teal",
+              "sky",
+              "magenta",
+              "pink"
+            ],
+            "description": "Medallion color for this tag."
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "description": "Board-wide tag definitions (name + color). Define each category's color here once; reference tags by name on each task. Use an empty array when there are no tags."
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "from": {
+            "type": "string",
+            "description": "Top-level predecessor task id."
+          },
+          "to": {
+            "type": "string",
+            "description": "Top-level dependent task id."
+          }
+        },
+        "required": [
+          "from",
+          "to"
+        ]
+      }
+    },
+    "removals": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "REFINE ONLY. stableIds of existing tasks this update removes from the board, copied VERBATIM from the provided board JSON. Use only when the user asked to remove, drop, or reduce; omitting a task from `tasks` never removes it. Completed tasks cannot be removed. Use an empty array when nothing is removed."
+    }
+  },
+  "required": [
+    "name",
+    "tasks"
+  ]
+}

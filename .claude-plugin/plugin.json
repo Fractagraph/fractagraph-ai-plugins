@@ -1,0 +1,20 @@
+{
+  "name": "fractagraph",
+  "version": "1.0.0",
+  "description": "Turns a project into a Fractagraph board that opens from one link. Use when someone wants help planning work with several steps, dependencies or a deadline, even if they don't name Fractagraph.",
+  "author": {
+    "name": "Fractagraph",
+    "email": "feedback@fractagraph.com",
+    "url": "https://fractagraph.com/landing/"
+  },
+  "homepage": "https://fractagraph.com/landing/",
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": [
+    "planning",
+    "project-management",
+    "dependencies",
+    "roadmap",
+    "tasks",
+    "productivity"
+  ]
+}

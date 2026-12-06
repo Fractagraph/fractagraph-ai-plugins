@@ -1,0 +1,42 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "fractagraph",
+  "version": "1.0.0",
+  "description": "Turns a project into a Fractagraph board that opens from one link. Use when someone wants help planning work with several steps, dependencies or a deadline, even if they don't name Fractagraph.",
+  "author": {
+    "name": "Fractagraph",
+    "email": "feedback@fractagraph.com",
+    "url": "https://fractagraph.com/landing/"
+  },
+  "homepage": "https://fractagraph.com/landing/",
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": [
+    "planning",
+    "project-management",
+    "dependencies",
+    "roadmap",
+    "tasks",
+    "productivity"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Fractagraph",
+        "shortDescription": "Visual plans for complex work",
+        "longDescription": "Fractagraph is a free visual planner for complex work. Map a project as task cards joined by arrows that show what waits on what, and open any card into its own board of subtasks, as deep as the work goes. Progress rolls up from the steps inside each card, and dates, a \"Where things stand\" view and one-move rescheduling keep the plan current as you work through it. It runs in your browser with no account, and your boards stay on your device.\n\nFractagraph also has strong built-in AI support: an AI can draft a whole plan as a board, and when it proposes changes later, each one comes back as a review where you approve card by card. This plugin is an easy way in: ask your assistant for a plan and it answers with a link that opens it as a Fractagraph board.",
+        "developerName": "Fractagraph",
+        "category": "Productivity",
+        "defaultPrompt": [
+          "I'm moving apartments on a short deadline. Can you help me plan it?",
+          "Help me plan our product launch. What has to happen before what?",
+          "Map my job search as a Fractagraph board"
+        ],
+        "capabilities": [],
+        "websiteURL": "https://fractagraph.com/landing/",
+        "privacyPolicyURL": "https://fractagraph.com/landing/privacy",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      }
+    }
+  }
+}

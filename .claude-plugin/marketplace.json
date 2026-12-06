@@ -1,0 +1,15 @@
+{
+  "name": "fractagraph",
+  "owner": {
+    "name": "Fractagraph",
+    "email": "feedback@fractagraph.com"
+  },
+  "plugins": [
+    {
+      "name": "fractagraph",
+      "source": "./",
+      "description": "Turns a project into a Fractagraph board that opens from one link. Use when someone wants help planning work with several steps, dependencies or a deadline, even if they don't name Fractagraph.",
+      "version": "1.0.0"
+    }
+  ]
+}
