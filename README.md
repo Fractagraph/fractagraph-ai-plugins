@@ -1,6 +1,6 @@
 # Fractagraph for AI assistants
 
-This plugin adds one skill, **fractagraph**, to ChatGPT and Claude
+This plugin adds one skill, **fractagraph**, to Claude
 (and any other assistant that reads Agent Skills). Ask for a plan and the assistant
 answers with a link that opens it as a board at [fractagraph.com](https://fractagraph.com/landing/):
 task cards joined by arrows that show what waits on what, where any card opens into
@@ -24,7 +24,7 @@ each card.
 
 - **Claude Code:** `/plugin marketplace add Fractagraph/fractagraph-ai-plugins`, then
   `/plugin install fractagraph@fractagraph`.
-- **Claude, ChatGPT:** add Fractagraph from the app's plugin or skill directory.
+- **Claude:** add Fractagraph from Claude's plugin directory.
 - **Claude, by hand:** download `fractagraph-claude.zip` from this repository's
   [releases](https://github.com/Fractagraph/fractagraph-ai-plugins/releases) and upload it under Customize > Skills.
 
