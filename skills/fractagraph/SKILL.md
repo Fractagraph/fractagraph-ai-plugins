@@ -1,9 +1,9 @@
 ---
-name: fractagraph-board-builder
+name: fractagraph
 description: Turns a project into a Fractagraph board that opens from one link. Use when someone wants help planning work with several steps, dependencies or a deadline, even if they don't name Fractagraph.
 ---
 
-# Fractagraph board builder
+# Fractagraph
 
 Fractagraph (https://fractagraph.com) is a free visual planner. A board is a map of work: task
 cards joined by arrows that show what must finish before what, and any card can

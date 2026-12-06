@@ -1,6 +1,6 @@
 # Fractagraph for AI assistants
 
-This plugin adds one skill, **fractagraph-board-builder**, to ChatGPT and Claude
+This plugin adds one skill, **fractagraph**, to ChatGPT and Claude
 (and any other assistant that reads Agent Skills). Ask for a plan and the assistant
 answers with a link that opens it as a board at [fractagraph.com](https://fractagraph.com/landing/):
 task cards joined by arrows that show what waits on what, where any card opens into
@@ -14,8 +14,8 @@ each card.
 
 ## What's inside
 
-- `skills/fractagraph-board-builder/SKILL.md` tells the assistant when and how to build a board.
-- `skills/fractagraph-board-builder/references/` holds the planning contract and the JSON Schema
+- `skills/fractagraph/SKILL.md` tells the assistant when and how to build a board.
+- `skills/fractagraph/references/` holds the planning contract and the JSON Schema
   that Fractagraph's own AI uses.
 - The plugin ships no code. The assistant makes each link with its own code tool,
   following the steps in `SKILL.md`, and nothing is sent anywhere.
@@ -25,7 +25,7 @@ each card.
 - **Claude Code:** `/plugin marketplace add Fractagraph/fractagraph-ai-plugins`, then
   `/plugin install fractagraph@fractagraph`.
 - **Claude, ChatGPT:** add Fractagraph from the app's plugin or skill directory.
-- **Claude, by hand:** download `fractagraph-board-builder-claude.zip` from this repository's
+- **Claude, by hand:** download `fractagraph-claude.zip` from this repository's
   [releases](https://github.com/Fractagraph/fractagraph-ai-plugins/releases) and upload it under Customize > Skills.
 
 Questions or problems: feedback@fractagraph.com. See the [privacy policy](https://fractagraph.com/landing/privacy).
