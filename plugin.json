@@ -36,8 +36,8 @@
         "websiteURL": "https://fractagraph.com/landing/",
         "privacyPolicyURL": "https://fractagraph.com/landing/privacy",
         "supportURL": "https://github.com/Fractagraph/fractagraph-ai-plugins#support",
-        "composerIcon": "./assets/icon.png",
-        "logo": "./assets/logo.png"
+        "composerIcon": "./.claude-plugin/icon.png",
+        "logo": "./.claude-plugin/icon.png"
       }
     }
   }
