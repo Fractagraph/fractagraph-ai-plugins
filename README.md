@@ -17,8 +17,8 @@ each card.
 - `skills/fractagraph-board-builder/SKILL.md` tells the assistant when and how to build a board.
 - `skills/fractagraph-board-builder/references/` holds the planning contract and the JSON Schema
   that Fractagraph's own AI uses.
-- `skills/fractagraph-board-builder/scripts/encode_link.py` turns the board into a link. It uses
-  only the Python standard library and makes no network calls.
+- The plugin ships no code. The assistant makes each link with its own code tool,
+  following the steps in `SKILL.md`, and nothing is sent anywhere.
 
 ## Install
 

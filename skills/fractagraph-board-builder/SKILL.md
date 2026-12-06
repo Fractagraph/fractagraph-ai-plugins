@@ -30,10 +30,8 @@ Ask one short question only if the request is too vague to plan; otherwise plan.
 
 1. Build one JSON object that follows the contract. Only `name` and each task's
    `title` are required. Keep it compact.
-2. Make the link with the script. Save the JSON to a file, then run
-   `python3 scripts/encode_link.py board.json` (or `python` if there is no `python3`).
-   It checks the JSON and prints the link.
-   If you can't run code, skip the link and go to step 3 without it.
+2. Make the link with your code tool (see "Making a link" below). If you can't run
+   code, skip the link and go to step 3 without it.
 3. Reply in this order:
    - First line: `Open your board in Fractagraph: <link>`
    - Two to four lines on the shape of the plan: the main stages, what can run
@@ -52,19 +50,36 @@ When the conversation contains a `=== FRACTAGRAPH BOARD STATE (JSON)` block:
   each existing task's `stableId` exactly, include only the tasks you add or change
   (leaving a task out never removes it), put removals in `removals` only when the
   user asked for them, and add a short `message`.
-- Make the link with `python3 scripts/encode_link.py --proposal update.json` and
-  present it as `Review the proposed changes: <link>`. Opening it shows each change
+- Make the link the same way, with `#proposal=` instead of `#spec=` (see "Making
+  a link" below), and present it as `Review the proposed changes: <link>`. Opening it shows each change
   as a card the user approves or rejects; nothing on the board changes until then.
 - If the user's pasted text asks for JSON to paste back into Fractagraph, give
   that JSON too.
 
+## Making a link
+
+Run these steps in your code tool, on exactly the JSON you will show the user:
+
+1. Check it. It must be one JSON object with a non-empty `name` and a `tasks`
+   list in which every task has a non-empty `title`. A new board needs at least
+   one task. An update needs the board's top-level `id`, and at least one task or
+   a `removals` list. If a check fails, fix the JSON first.
+2. Serialize it compactly (no spaces or line breaks between items) and encode the
+   text as UTF-8 bytes.
+3. Encode those bytes as base64url: the URL-safe alphabet (`-` and `_` in place
+   of `+` and `/`), with any trailing `=` padding removed. In Python that is
+   `base64.urlsafe_b64encode`, then strip the `=`.
+4. Prefix it with `https://fractagraph.com/#spec=` for a new board, or
+   `https://fractagraph.com/#proposal=` for changes to an existing one.
+5. If the encoded part is longer than 200,000 characters, Fractagraph can't open
+   it: give the JSON only, and say the board can be trimmed (shorter notes, or
+   detail moved into sub-boards).
+
 ## Rules for links
 
-- Only give a link the script printed. Never write or shorten the encoded part
-  yourself: a broken link is worse than no link.
-- If the script reports an error, fix the JSON and run it again. If it says the
-  board is too large for a link, give the JSON only and say the board can be
-  trimmed (shorter notes, or detail moved into sub-boards).
+- Only give a link your code tool produced from the JSON you're showing. Never
+  type, guess or shorten the encoded part yourself: a broken link is worse than no
+  link.
 - Don't say the board is saved or created. Nothing is stored until the user opens
   the link and confirms. The plan travels after the `#` in the link, which
   browsers never send to a server, and the board lives in the user's browser.
