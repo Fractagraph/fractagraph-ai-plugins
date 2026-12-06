@@ -8,7 +8,7 @@
     {
       "name": "fractagraph",
       "source": "./",
-      "description": "Turns a project into a Fractagraph board that opens from one link. Use when someone wants help planning work with several steps, dependencies or a deadline, even if they don't name Fractagraph.",
+      "description": "A free visual planner for complex work. Map tasks, what waits on what, and nested sub-boards, and have your assistant draft or update a plan as a Fractagraph board.",
       "version": "1.0.0"
     }
   ]
