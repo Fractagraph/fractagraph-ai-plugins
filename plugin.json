@@ -9,6 +9,7 @@
     "url": "https://fractagraph.com/landing/"
   },
   "homepage": "https://fractagraph.com/landing/",
+  "repository": "https://github.com/Fractagraph/fractagraph-ai-plugins",
   "license": "SEE LICENSE IN LICENSE",
   "keywords": [
     "planning",
@@ -34,6 +35,7 @@
         "capabilities": [],
         "websiteURL": "https://fractagraph.com/landing/",
         "privacyPolicyURL": "https://fractagraph.com/landing/privacy",
+        "supportURL": "https://github.com/Fractagraph/fractagraph-ai-plugins#support",
         "composerIcon": "./assets/icon.png",
         "logo": "./assets/logo.png"
       }
