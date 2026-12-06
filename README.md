@@ -28,6 +28,18 @@ each card.
 - **Claude, by hand:** download `fractagraph-claude.zip` from this repository's
   [releases](https://github.com/Fractagraph/fractagraph-ai-plugins/releases) and upload it under Customize > Skills.
 
+## Troubleshooting
+
+- **The assistant answered without a link.** Making the link needs the assistant's code
+  tool. In Claude, turn on Settings > Capabilities > Code execution, then ask again. You
+  can also copy the JSON it gave you into Fractagraph: choose New board with AI, then
+  Your chat AI, and paste it where it says Paste the reply here.
+- **The link doesn't open as a board.** Make sure you copied the whole link, including
+  everything after the `#`. If it still doesn't open, paste the JSON as above.
+- **The board is too large for a link.** Ask the assistant to shorten the notes or move
+  detail into sub-boards, or paste the JSON as above.
+
 ## Support
 
-Questions or problems: email feedback@fractagraph.com. See the [privacy policy](https://fractagraph.com/landing/privacy).
+Questions, problems or security reports: email feedback@fractagraph.com. See the
+[privacy policy](https://fractagraph.com/landing/privacy).
